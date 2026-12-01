@@ -5,6 +5,7 @@ import log "core:log"
 import filepath "core:path/filepath"
 import one "./days/01"
 import fmt "core:fmt"
+import strings "core:strings"
 
 cwd_global : string;
 
@@ -57,10 +58,15 @@ get_input :: proc(file_path: string) -> string {
     }
 
     content, err_read_file := os.read_entire_file(file, context.allocator)
+    defer delete(content)
     if err_read_file != os.ERROR_NONE {
         log.fatal("Couldn't read file: ", file_path)
     }
 
-    // Doesn't allocate. I think?
-    return transmute(string)content
+    str := transmute(string)content
+
+    // TRIM BOM. ALL MY HOMIES HATE BOM
+    str = strings.trim_prefix(str, "\xEF\xBB\xBF")
+
+    return strings.clone(str)
 }
