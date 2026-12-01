@@ -7,6 +7,7 @@ import one "./days/01"
 import fmt "core:fmt"
 import strings "core:strings"
 import "core:debug/trace"
+import time "core:time"
 
 cwd_global : string;
 
@@ -46,8 +47,10 @@ run_solution :: proc(path: string, func: proc(string) -> string) {
     input := get_input(path)
     defer delete(input)
 
+    start_time := time.tick_now()
     output := func(input)
     fmt.println("Solution output:", output)
+    fmt.println("Took time:", time.tick_since(start_time))
 
     delete(output)
 }
