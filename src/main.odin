@@ -38,6 +38,8 @@ run_solution :: proc(path: string, func: proc(string) -> string) {
 
     output := func(input)
     fmt.println("Solution output:", output)
+
+    delete(output)
 }
 
 get_input :: proc(file_path: string) -> string {
