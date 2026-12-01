@@ -6,13 +6,22 @@ import filepath "core:path/filepath"
 import one "./days/01"
 import fmt "core:fmt"
 import strings "core:strings"
+import "core:debug/trace"
 
 cwd_global : string;
 
 DAY_ONE :: true
 
 main :: proc() {
-// https://github.com/odin-lang/examples/blob/4f38f96d3f09cb7f0ab73232b3506a6552375916/dir_info/main.odin#L10
+// https://pkg.odin-lang.org/core/debug/trace/
+    track: trace.Tracking_Allocator
+    trace.tracking_allocator_init(&track, context.allocator)
+    context.allocator = trace.tracking_allocator(&track)
+
+    defer trace.tracking_allocator_destroy(&track)
+    defer trace.tracking_allocator_print_results(&track)
+
+    // https://github.com/odin-lang/examples/blob/4f38f96d3f09cb7f0ab73232b3506a6552375916/dir_info/main.odin#L10
     cwd, wd_err := os.get_working_directory(context.allocator)
     if wd_err != nil {
         log.fatal("Could not get working directory: %v", wd_err)
@@ -47,6 +56,7 @@ get_input :: proc(file_path: string) -> string {
     assert(cwd_global != "")
 
     file_path, err_path_join := filepath.join({ cwd_global, file_path })
+    defer delete(file_path)
     if err_path_join != .None {
         log.fatal("Couldn't join the path: ", err_path_join)
     }

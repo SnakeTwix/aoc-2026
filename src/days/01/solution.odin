@@ -85,8 +85,6 @@ solution_b :: proc(input: string) -> string {
         delete_key(&id_count, top_id)
     }
 
-    fmt.println(top_three_ids)
-
     x, ok_x := strconv.parse_u64(top_three_ids.x)
     y, ok_y := strconv.parse_u64(top_three_ids.y)
     z, ok_z := strconv.parse_u64(top_three_ids.z)
