@@ -3,17 +3,22 @@
 import os "core:os"
 import log "core:log"
 import filepath "core:path/filepath"
-import one "./days/01"
-import two "./days/02"
 import fmt "core:fmt"
 import strings "core:strings"
 import "core:debug/trace"
 import time "core:time"
 
+// Solutions
+
+import one "./days/01"
+import two "./days/02"
+import three "./days/03"
+
 cwd_global : string;
 
 DAY_ONE :: false
-DAY_TWO :: true
+DAY_TWO :: false
+DAY_THREE :: true
 
 main :: proc() {
 // https://pkg.odin-lang.org/core/debug/trace/
@@ -52,6 +57,16 @@ main :: proc() {
         fmt.println("-----")
         fmt.println("Day 02 B")
         run_solution("./src/days/02/input.txt", two.solution_b)
+    }
+
+    when DAY_THREE {
+        fmt.println("-----")
+        fmt.println("Day 03 A")
+        run_solution("./src/days/03/input.txt", three.solution_a)
+
+        fmt.println("-----")
+        fmt.println("Day 03 B")
+        run_solution("./src/days/03/input.txt", three.solution_b)
     }
 }
 
