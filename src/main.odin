@@ -13,12 +13,14 @@ import time "core:time"
 import one "./days/01"
 import two "./days/02"
 import three "./days/03"
+import four "./days/04"
 
 cwd_global : string;
 
 DAY_ONE :: false
 DAY_TWO :: false
-DAY_THREE :: true
+DAY_THREE :: false
+DAY_FOUR :: true
 
 main :: proc() {
 // https://pkg.odin-lang.org/core/debug/trace/
@@ -40,34 +42,32 @@ main :: proc() {
     cwd_global = cwd;
 
     when DAY_ONE {
-        fmt.println("-----")
-        fmt.println("Day 01 A")
-        run_solution("./src/days/01/input.txt", one.solution_a)
-
-        fmt.println("-----")
-        fmt.println("Day 01 B")
-        run_solution("./src/days/01/input.txt", one.solution_b)
+        run_day(1, one.solution_a, one.solution_b)
     }
 
     when DAY_TWO {
-        fmt.println("-----")
-        fmt.println("Day 02 A")
-        run_solution("./src/days/02/input.txt", two.solution_a)
-
-        fmt.println("-----")
-        fmt.println("Day 02 B")
-        run_solution("./src/days/02/input.txt", two.solution_b)
+        run_day(2, two.solution_a, two.solution_b)
     }
 
     when DAY_THREE {
-        fmt.println("-----")
-        fmt.println("Day 03 A")
-        run_solution("./src/days/03/input.txt", three.solution_a)
-
-        fmt.println("-----")
-        fmt.println("Day 03 B")
-        run_solution("./src/days/03/input.txt", three.solution_b)
+        run_day(3, three.solution_a, three.solution_b)
     }
+
+    when DAY_FOUR {
+        run_day(4, four.solution_a, four.solution_b)
+    }
+}
+
+run_day :: proc(day: int, a: proc(string) -> string, b: proc(string) -> string) {
+    input := fmt.tprint("./src/days/{:02d}/input.txt", day)
+
+    fmt.println("-----")
+    fmt.printfln("Day {:02d} A", day)
+    run_solution(input, a)
+
+    fmt.println("-----")
+    fmt.printfln("Day {:02d} B", day)
+    run_solution(input, a)
 }
 
 run_solution :: proc(path: string, func: proc(string) -> string) {
