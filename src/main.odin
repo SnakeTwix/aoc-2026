@@ -14,13 +14,15 @@ import one "./days/01"
 import two "./days/02"
 import three "./days/03"
 import four "./days/04"
+import five "./days/05"
 
 cwd_global : string;
 
 DAY_ONE :: false
 DAY_TWO :: false
 DAY_THREE :: false
-DAY_FOUR :: true
+DAY_FOUR :: false
+DAY_FIVE :: true
 
 main :: proc() {
 // https://pkg.odin-lang.org/core/debug/trace/
@@ -56,10 +58,14 @@ main :: proc() {
     when DAY_FOUR {
         run_day(4, four.solution_a, four.solution_b)
     }
+
+    when DAY_FIVE {
+        run_day(5, five.solution_a, five.solution_b)
+    }
 }
 
 run_day :: proc(day: int, a: proc(string) -> string, b: proc(string) -> string) {
-    input := fmt.tprint("./src/days/{:02d}/input.txt", day)
+    input := fmt.tprintf("./src/days/{:02d}/input.txt", day)
 
     fmt.println("-----")
     fmt.printfln("Day {:02d} A", day)
@@ -67,7 +73,7 @@ run_day :: proc(day: int, a: proc(string) -> string, b: proc(string) -> string) 
 
     fmt.println("-----")
     fmt.printfln("Day {:02d} B", day)
-    run_solution(input, a)
+    run_solution(input, b)
 }
 
 run_solution :: proc(path: string, func: proc(string) -> string) {
